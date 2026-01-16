@@ -1,0 +1,353 @@
+/* 基础样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #111f2c;
+  background: #f5f7fa;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+.container {
+  background: #ffffff;
+  min-height: 100vh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 头部样式 */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(31, 35, 41, 0.08);
+  margin-bottom: 20px;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  background: #0089FF;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0089FF;
+}
+
+/* 主内容区 */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 状态消息 */
+.status-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  animation: slideIn 0.3s ease;
+}
+
+.status-message.success {
+  background: rgba(0, 137, 255, 0.1);
+  color: #0089FF;
+  border: none;
+}
+
+.status-message.error {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1f2329;
+  border: none;
+}
+
+.status-message.info {
+  background: rgba(0, 137, 255, 0.05);
+  color: #0089FF;
+  border: none;
+}
+
+/* 非微信页面提示 */
+.not-wechat {
+  text-align: center;
+  padding: 30px 20px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px dashed rgba(31, 35, 41, 0.15);
+}
+
+.warning-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.not-wechat p {
+  color: #1f2329;
+  margin-bottom: 4px;
+}
+
+.not-wechat .hint {
+  font-size: 12px;
+  color: #858e99;
+}
+
+/* 按钮样式 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: #0089FF;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #0070d6;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #1f2329;
+  border: 1px solid rgba(31, 35, 41, 0.15);
+}
+
+.btn-secondary:hover {
+  background: #f5f7fa;
+}
+
+.btn-success {
+  background: #0089FF;
+  color: white;
+}
+
+.btn-success:hover {
+  background: #0070d6;
+}
+
+.btn-outline {
+  background: #fff;
+  color: #1f2329;
+  border: 1px solid rgba(31, 35, 41, 0.15);
+}
+
+.btn-outline:hover {
+  border-color: #0089FF;
+  color: #0089FF;
+}
+
+.btn-copy {
+  padding: 4px 8px;
+  font-size: 12px;
+  background: rgba(0, 137, 255, 0.1);
+  color: #0089FF;
+  border-radius: 4px;
+  width: auto;
+}
+
+.btn-copy:hover {
+  background: rgba(0, 137, 255, 0.2);
+}
+
+/* 选择信息 */
+.selection-info {
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid rgba(31, 35, 41, 0.08);
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.info-row .label {
+  color: #646a73;
+  font-size: 13px;
+}
+
+.info-row .count {
+  font-weight: 600;
+  color: #0089FF;
+  font-size: 16px;
+}
+
+/* 模式选择器 */
+.mode-selector {
+  background: #fff;
+  border-radius: 8px;
+}
+
+.mode-label {
+  display: block;
+  font-size: 12px;
+  color: #646a73;
+  margin-bottom: 8px;
+}
+
+.mode-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.mode-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgba(31, 35, 41, 0.15);
+  border-radius: 6px;
+  background: white;
+  color: #1f2329;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+  border-color: #0089FF;
+  color: #0089FF;
+}
+
+.mode-btn.active {
+  background: #0089FF;
+  border-color: #0089FF;
+  color: white;
+}
+
+.mode-icon {
+  font-size: 14px;
+}
+
+/* 生成区域 */
+.generate-section {
+  display: flex;
+  gap: 10px;
+}
+
+.generate-section .btn {
+  flex: 1;
+}
+
+/* 模板预览 */
+.template-preview {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(31, 35, 41, 0.15);
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #f5f7fa;
+  border-bottom: 1px solid rgba(31, 35, 41, 0.08);
+}
+
+.preview-header h3 {
+  color: #1f2329;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.preview-content {
+  padding: 12px;
+  max-height: 200px;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.preview-content pre {
+  color: #1f2329;
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* 滚动条样式 */
+.preview-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.preview-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.preview-content::-webkit-scrollbar-thumb {
+  background: rgba(31, 35, 41, 0.2);
+  border-radius: 3px;
+}
+
+/* 页脚 */
+.footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(31, 35, 41, 0.08);
+  text-align: center;
+}
+
+.footer p {
+  font-size: 12px;
+  color: #858e99;
+}
+
+/* 工具类 */
+.hidden {
+  display: none !important;
+}
+
+/* 动画 */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

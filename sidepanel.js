@@ -34,6 +34,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     setupEventListeners();
 });
 
+// 监听标签页切换
+chrome.tabs.onActivated.addListener(async (activeInfo) => {
+    await checkCurrentTab();
+    await loadState();
+});
+
+// 监听标签页更新
+chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
+    if (changeInfo.status === 'complete' && tab.active) {
+        await checkCurrentTab();
+        await loadState();
+    }
+});
+
+
 // 检查当前标签页是否是微信公众号
 async function checkCurrentTab() {
     try {
