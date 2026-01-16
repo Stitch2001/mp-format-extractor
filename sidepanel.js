@@ -121,10 +121,35 @@ async function startExtraction() {
     try {
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
-        await chrome.tabs.sendMessage(tab.id, {
-            action: 'startExtraction',
-            mode: currentState.currentMode
-        });
+        // 先尝试发送消息
+        try {
+            await chrome.tabs.sendMessage(tab.id, {
+                action: 'startExtraction',
+                mode: currentState.currentMode
+            });
+        } catch (e) {
+            // 如果发送失败，说明 content script 未注入，尝试手动注入
+            console.log('Content script 未注入，正在注入...');
+
+            await chrome.scripting.executeScript({
+                target: { tabId: tab.id },
+                files: ['content.js']
+            });
+
+            await chrome.scripting.insertCSS({
+                target: { tabId: tab.id },
+                files: ['content.css']
+            });
+
+            // 等待一小段时间让脚本初始化
+            await new Promise(resolve => setTimeout(resolve, 100));
+
+            // 重新发送消息
+            await chrome.tabs.sendMessage(tab.id, {
+                action: 'startExtraction',
+                mode: currentState.currentMode
+            });
+        }
 
         currentState.isActive = true;
         updateUI();
