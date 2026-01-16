@@ -1,5 +1,6 @@
 // DOM 元素
 const elements = {
+    header: document.querySelector('.header'),
     statusMessage: document.getElementById('status-message'),
     notWechat: document.getElementById('not-wechat'),
     mainControls: document.getElementById('main-controls'),
@@ -86,6 +87,11 @@ function setupEventListeners() {
     elements.btnGenerate.addEventListener('click', generateTemplate);
     elements.btnClear.addEventListener('click', clearSelection);
     elements.btnCopy.addEventListener('click', copyTemplate);
+
+    // 关闭状态消息
+    document.getElementById('status-close').addEventListener('click', () => {
+        elements.statusMessage.classList.add('hidden');
+    });
 
     // 监听来自content script的消息
     chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -227,11 +233,13 @@ async function copyTemplate() {
 // 更新UI状态
 function updateUI() {
     if (currentState.isActive) {
+        elements.header.classList.add('hidden');
         elements.btnStart.classList.add('hidden');
         elements.btnStop.classList.remove('hidden');
         elements.selectionInfo.classList.remove('hidden');
         elements.generateSection.classList.remove('hidden');
     } else {
+        elements.header.classList.remove('hidden');
         elements.btnStart.classList.remove('hidden');
         elements.btnStop.classList.add('hidden');
         elements.selectionInfo.classList.add('hidden');
@@ -258,12 +266,6 @@ function showStatus(text, type = 'info') {
     elements.statusMessage.querySelector('.status-icon').textContent = icons[type] || icons.info;
     elements.statusMessage.querySelector('.status-text').textContent = text;
     elements.statusMessage.classList.remove('hidden');
-
-    // 根据消息长度调整显示时间
-    const displayTime = text.length > 50 ? 6000 : 3000;
-    setTimeout(() => {
-        elements.statusMessage.classList.add('hidden');
-    }, displayTime);
 }
 
 // 显示非微信页面提示

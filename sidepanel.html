@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>微信公众号模板提取器</title>
+  <title>秒懂公众号模板提取器</title>
   <link rel="stylesheet" href="sidepanel.css">
 </head>
 
@@ -32,8 +32,11 @@
     <main class="main">
       <!-- 状态提示 -->
       <div id="status-message" class="status-message hidden">
-        <span class="status-icon"></span>
-        <span class="status-text"></span>
+        <div class="status-content">
+          <span class="status-icon"></span>
+          <span class="status-text"></span>
+        </div>
+        <button class="status-close" id="status-close">×</button>
       </div>
 
       <!-- 非微信页面提示 -->
@@ -66,8 +69,8 @@
           <span class="label">已勾选段落：</span>
           <span id="selected-count" class="count">0</span> 个
         </div>
-        <p class="hint" style="margin-top: 8px; font-size: 12px; color: #858e99;">
-          提示：从第1个开始勾选=开头模板，勾选到最后1个=结尾模板
+        <p class="hint" style="margin-top: 10px; font-size: 12px; color: #858e99;">
+          请在页面中勾选段落，程序将自动识别开头/结尾模板
         </p>
       </div>
 

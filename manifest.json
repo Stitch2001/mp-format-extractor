@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "微信公众号模板提取器",
+  "name": "秒懂公众号模板提取器",
   "version": "1.0.0",
   "description": "从微信公众号文章中提取HTML模板，自动生成带有内容区占位符的模板代码",
   "permissions": [

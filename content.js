@@ -152,9 +152,15 @@
             return true;
         }
 
+        // 特殊处理：公众号名片卡片不应跳过
+        if (element.classList.contains('mp_profile_iframe_wrp')) {
+            return false;
+        }
+
         const hasText = element.textContent.trim().length > 0;
         const hasImages = element.querySelectorAll('img').length > 0;
-        if (!hasText && !hasImages) {
+        const hasIframes = element.querySelectorAll('iframe').length > 0;
+        if (!hasText && !hasImages && !hasIframes) {
             return true;
         }
 

@@ -15,7 +15,7 @@
     align-items: center !important;
     gap: 4px !important;
     background: #fff !important;
-    border: 1px solid rgba(0, 137, 255, 0.3) !important;
+    border: 1px solid rgba(33, 150, 243, 0.3) !important;
     padding: 4px 8px !important;
     border-radius: 4px !important;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
@@ -33,20 +33,20 @@
 
 .wte-checkbox-wrapper:hover {
     opacity: 1 !important;
-    border-color: #0089FF !important;
-    box-shadow: 0 4px 12px rgba(0, 137, 255, 0.15) !important;
+    border-color: #2196F3 !important;
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.15) !important;
 }
 
 /* 选中状态样式 */
 .wte-checkbox-wrapper.wte-selected {
-    background: #0089FF !important;
-    border-color: #0089FF !important;
+    background: #2196F3 !important;
+    border-color: #2196F3 !important;
     color: white !important;
-    box-shadow: 0 2px 8px rgba(0, 137, 255, 0.3) !important;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3) !important;
 }
 
 .wte-checkbox-wrapper.wte-selected:hover {
-    box-shadow: 0 4px 12px rgba(0, 137, 255, 0.4) !important;
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4) !important;
 }
 
 /* 复选框样式 */
@@ -56,7 +56,7 @@
     margin: 0 !important;
     padding: 0 !important;
     cursor: pointer !important;
-    accent-color: #0089FF !important;
+    accent-color: #2196F3 !important;
     border-radius: 2px !important;
     flex-shrink: 0 !important;
     appearance: auto !important;
@@ -65,8 +65,8 @@
 
 /* 序号样式 */
 .wte-checkbox-number {
-    background: rgba(0, 137, 255, 0.1) !important;
-    color: #0089FF !important;
+    background: rgba(33, 150, 243, 0.1) !important;
+    color: #2196F3 !important;
     font-size: 11px !important;
     font-weight: 500 !important;
     padding: 1px 6px !important;
@@ -83,9 +83,9 @@
 
 /* 元素高亮效果 */
 .wte-element-highlight {
-    outline: 2px solid rgba(0, 137, 255, 0.4) !important;
+    outline: 2px solid rgba(33, 150, 243, 0.4) !important;
     outline-offset: 1px !important;
-    background-color: rgba(0, 137, 255, 0.05) !important;
+    background-color: rgba(33, 150, 243, 0.05) !important;
     transition: all 0.15s ease !important;
 }
 
