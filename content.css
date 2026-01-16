@@ -1,0 +1,171 @@
+/* 微信公众号模板提取器 - Content Script 样式 */
+
+/* 提取模式激活时的内容区样式 */
+.wte-extraction-active {
+    position: relative !important;
+}
+
+/* 复选框容器 - 固定在元素左侧 */
+.wte-checkbox-wrapper {
+    position: absolute !important;
+    left: -55px !important;
+    top: 0 !important;
+    z-index: 99999 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    padding: 4px 8px !important;
+    border-radius: 16px !important;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4) !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    opacity: 0.85 !important;
+    white-space: nowrap !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: 24px !important;
+    transform: none !important;
+}
+
+.wte-checkbox-wrapper:hover {
+    opacity: 1 !important;
+    transform: scale(1.05) !important;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5) !important;
+}
+
+/* 选中开头时的样式 */
+.wte-checkbox-wrapper.wte-selected-head {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4) !important;
+}
+
+.wte-checkbox-wrapper.wte-selected-head:hover {
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.5) !important;
+}
+
+/* 选中结尾时的样式 */
+.wte-checkbox-wrapper.wte-selected-tail {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4) !important;
+}
+
+.wte-checkbox-wrapper.wte-selected-tail:hover {
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.5) !important;
+}
+
+/* 同时选中开头和结尾时的样式 */
+.wte-checkbox-wrapper.wte-selected-both {
+    background: linear-gradient(135deg, #ec4899 0%, #be185d 100%) !important;
+    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.4) !important;
+}
+
+.wte-checkbox-wrapper.wte-selected-both:hover {
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.5) !important;
+}
+
+/* 当前模式指示 - 开头模式边框 */
+.wte-checkbox-wrapper.wte-mode-head:not(.wte-selected-head):not(.wte-selected-both) {
+    border: 2px solid rgba(16, 185, 129, 0.5) !important;
+}
+
+/* 当前模式指示 - 结尾模式边框 */
+.wte-checkbox-wrapper.wte-mode-tail:not(.wte-selected-tail):not(.wte-selected-both) {
+    border: 2px solid rgba(245, 158, 11, 0.5) !important;
+}
+
+/* 复选框样式 */
+.wte-checkbox {
+    width: 14px !important;
+    height: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    accent-color: white !important;
+    border-radius: 3px !important;
+    flex-shrink: 0 !important;
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+}
+
+/* 标签样式 */
+.wte-checkbox-label {
+    color: white !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* 序号样式 */
+.wte-checkbox-number {
+    background: rgba(255, 255, 255, 0.3) !important;
+    color: white !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    padding: 1px 5px !important;
+    border-radius: 8px !important;
+    min-width: 16px !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+}
+
+/* 元素高亮效果 */
+.wte-element-highlight {
+    outline: 2px dashed rgba(102, 126, 234, 0.7) !important;
+    outline-offset: 2px !important;
+    background-color: rgba(102, 126, 234, 0.08) !important;
+    transition: all 0.15s ease !important;
+}
+
+/* 动画效果 - 未选中时脉冲 */
+@keyframes wte-pulse {
+
+    0%,
+    100% {
+        opacity: 0.85;
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+    }
+
+    50% {
+        opacity: 0.95;
+        box-shadow: 0 2px 12px rgba(102, 126, 234, 0.6);
+    }
+}
+
+.wte-checkbox-wrapper:not(.wte-selected-head):not(.wte-selected-tail):not(.wte-selected-both) {
+    animation: wte-pulse 2s ease-in-out infinite;
+}
+
+.wte-checkbox-wrapper:hover {
+    animation: none !important;
+}
+
+/* 确保在微信文章中的样式覆盖 */
+#js_content .wte-checkbox-wrapper,
+.rich_media_content .wte-checkbox-wrapper {
+    position: absolute !important;
+    display: flex !important;
+    visibility: visible !important;
+}
+
+/* 确保微信的样式不会影响我们的元素 */
+#js_content section .wte-checkbox-wrapper,
+#js_content p .wte-checkbox-wrapper,
+#js_content div .wte-checkbox-wrapper {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    font-size: 11px !important;
+    text-align: left !important;
+    letter-spacing: normal !important;
+    text-indent: 0 !important;
+    line-height: 1 !important;
+}
+
+/* 修复可能的继承样式问题 */
+.wte-checkbox-wrapper * {
+    box-sizing: border-box !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+}

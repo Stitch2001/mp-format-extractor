@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微信公众号模板提取器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="10,9 9,9 8,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1 class="title">模板提取器</h1>
+    </header>
+
+    <main class="main">
+      <!-- 状态提示 -->
+      <div id="status-message" class="status-message hidden">
+        <span class="status-icon"></span>
+        <span class="status-text"></span>
+      </div>
+
+      <!-- 非微信页面提示 -->
+      <div id="not-wechat" class="not-wechat hidden">
+        <div class="warning-icon">⚠️</div>
+        <p>请在微信公众号文章页面使用此插件</p>
+        <p class="hint">支持的链接格式：mp.weixin.qq.com</p>
+      </div>
+
+      <!-- 主操作区 -->
+      <div id="main-controls" class="controls">
+        <button id="btn-start" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="5,3 19,12 5,21" fill="currentColor"/>
+          </svg>
+          启动提取
+        </button>
+        
+        <button id="btn-stop" class="btn btn-secondary hidden">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="12" height="12" fill="currentColor"/>
+          </svg>
+          停止提取
+        </button>
+      </div>
+
+      <!-- 选择状态 -->
+      <div id="selection-info" class="selection-info hidden">
+        <div class="info-row">
+          <span class="label">已选开头：</span>
+          <span id="head-count" class="count">0</span> 个元素
+        </div>
+        <div class="info-row">
+          <span class="label">已选结尾：</span>
+          <span id="tail-count" class="count">0</span> 个元素
+        </div>
+      </div>
+
+      <!-- 提取模式选择 -->
+      <div id="mode-selector" class="mode-selector hidden">
+        <label class="mode-label">选择模式：</label>
+        <div class="mode-buttons">
+          <button id="mode-head" class="mode-btn active" data-mode="head">
+            <span class="mode-icon">📌</span>
+            开头区
+          </button>
+          <button id="mode-tail" class="mode-btn" data-mode="tail">
+            <span class="mode-icon">🏁</span>
+            结尾区
+          </button>
+        </div>
+      </div>
+
+      <!-- 生成模板按钮 -->
+      <div id="generate-section" class="generate-section hidden">
+        <button id="btn-generate" class="btn btn-success">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          生成模板
+        </button>
+        
+        <button id="btn-clear" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="3,6 5,6 21,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 6V20C19 21.1046 18.1046 22 17 22H7C5.89543 22 5 21.1046 5 20V6M8 6V4C8 2.89543 8.89543 2 10 2H14C15.1046 2 16 2.89543 16 4V6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          清空选择
+        </button>
+      </div>
+
+      <!-- 模板预览区 -->
+      <div id="template-preview" class="template-preview hidden">
+        <div class="preview-header">
+          <h3>模板预览</h3>
+          <button id="btn-copy" class="btn btn-copy">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            复制代码
+          </button>
+        </div>
+        <div class="preview-content">
+          <pre id="template-code"></pre>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>💡 提示：选择文章开头和结尾的元素后生成模板</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
