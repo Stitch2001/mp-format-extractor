@@ -37,52 +37,16 @@
     box-shadow: 0 4px 12px rgba(0, 137, 255, 0.15) !important;
 }
 
-/* 选中开头时的样式 - 蓝色 #0089FF */
-.wte-checkbox-wrapper.wte-selected-head {
+/* 选中状态样式 */
+.wte-checkbox-wrapper.wte-selected {
     background: #0089FF !important;
     border-color: #0089FF !important;
     color: white !important;
     box-shadow: 0 2px 8px rgba(0, 137, 255, 0.3) !important;
 }
 
-.wte-checkbox-wrapper.wte-selected-head:hover {
+.wte-checkbox-wrapper.wte-selected:hover {
     box-shadow: 0 4px 12px rgba(0, 137, 255, 0.4) !important;
-}
-
-/* 选中结尾时的样式 - 深蓝色 #0052cc */
-.wte-checkbox-wrapper.wte-selected-tail {
-    background: #0052cc !important;
-    border-color: #0052cc !important;
-    color: white !important;
-    box-shadow: 0 2px 8px rgba(0, 82, 204, 0.3) !important;
-}
-
-.wte-checkbox-wrapper.wte-selected-tail:hover {
-    box-shadow: 0 4px 12px rgba(0, 82, 204, 0.4) !important;
-}
-
-/* 同时选中开头和结尾时的样式 - 极深蓝 #003366 */
-.wte-checkbox-wrapper.wte-selected-both {
-    background: #003366 !important;
-    border-color: #003366 !important;
-    color: white !important;
-    box-shadow: 0 2px 8px rgba(0, 51, 102, 0.3) !important;
-}
-
-.wte-checkbox-wrapper.wte-selected-both:hover {
-    box-shadow: 0 4px 12px rgba(0, 51, 102, 0.4) !important;
-}
-
-/* 当前模式指示 - 开头模式边框 */
-.wte-checkbox-wrapper.wte-mode-head:not(.wte-selected-head):not(.wte-selected-both) {
-    border: 1px solid #0089FF !important;
-    color: #0089FF !important;
-}
-
-/* 当前模式指示 - 结尾模式边框 */
-.wte-checkbox-wrapper.wte-mode-tail:not(.wte-selected-tail):not(.wte-selected-both) {
-    border: 1px solid #0052cc !important;
-    color: #0052cc !important;
 }
 
 /* 复选框样式 */
@@ -99,19 +63,6 @@
     -webkit-appearance: checkbox !important;
 }
 
-/* 标签样式 */
-.wte-checkbox-label {
-    font-size: 12px !important;
-    font-weight: 500 !important;
-    line-height: 1 !important;
-}
-
-.wte-selected-head .wte-checkbox-label,
-.wte-selected-tail .wte-checkbox-label,
-.wte-selected-both .wte-checkbox-label {
-    color: white !important;
-}
-
 /* 序号样式 */
 .wte-checkbox-number {
     background: rgba(0, 137, 255, 0.1) !important;
@@ -125,14 +76,12 @@
     line-height: 1.2 !important;
 }
 
-.wte-selected-head .wte-checkbox-number,
-.wte-selected-tail .wte-checkbox-number,
-.wte-selected-both .wte-checkbox-number {
+.wte-selected .wte-checkbox-number {
     background: rgba(255, 255, 255, 0.2) !important;
     color: white !important;
 }
 
-/* 元素高亮效果 - 统一使用浅蓝色 */
+/* 元素高亮效果 */
 .wte-element-highlight {
     outline: 2px solid rgba(0, 137, 255, 0.4) !important;
     outline-offset: 1px !important;

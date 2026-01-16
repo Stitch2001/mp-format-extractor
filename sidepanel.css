@@ -291,6 +291,18 @@ body {
   font-weight: 500;
 }
 
+.preview-stats {
+  padding: 6px 12px;
+  background: rgba(0, 137, 255, 0.05);
+  color: #0089FF;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(31, 35, 41, 0.08);
+}
+
+.preview-stats:empty {
+  display: none;
+}
+
 .preview-content {
   padding: 12px;
   max-height: 200px;

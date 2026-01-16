@@ -6,25 +6,20 @@ const elements = {
     btnStart: document.getElementById('btn-start'),
     btnStop: document.getElementById('btn-stop'),
     selectionInfo: document.getElementById('selection-info'),
-    headCount: document.getElementById('head-count'),
-    tailCount: document.getElementById('tail-count'),
-    modeSelector: document.getElementById('mode-selector'),
-    modeHead: document.getElementById('mode-head'),
-    modeTail: document.getElementById('mode-tail'),
+    selectedCount: document.getElementById('selected-count'),
     generateSection: document.getElementById('generate-section'),
     btnGenerate: document.getElementById('btn-generate'),
     btnClear: document.getElementById('btn-clear'),
     templatePreview: document.getElementById('template-preview'),
     templateCode: document.getElementById('template-code'),
+    previewStats: document.getElementById('preview-stats'),
     btnCopy: document.getElementById('btn-copy')
 };
 
 // 当前状态
 let currentState = {
     isActive: false,
-    currentMode: 'head',
-    headElements: [],
-    tailElements: []
+    selectedCount: 0
 };
 
 // 初始化
@@ -47,7 +42,6 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
         await loadState();
     }
 });
-
 
 // 检查当前标签页是否是微信公众号
 async function checkCurrentTab() {
@@ -73,11 +67,11 @@ async function loadState() {
     try {
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
-        // 从content script获取状态
         const response = await chrome.tabs.sendMessage(tab.id, { action: 'getState' });
 
         if (response) {
-            currentState = { ...currentState, ...response };
+            currentState.isActive = response.isActive || false;
+            currentState.selectedCount = response.selectedCount || 0;
             updateUI();
         }
     } catch (error) {
@@ -87,30 +81,16 @@ async function loadState() {
 
 // 设置事件监听器
 function setupEventListeners() {
-    // 启动提取
     elements.btnStart.addEventListener('click', startExtraction);
-
-    // 停止提取
     elements.btnStop.addEventListener('click', stopExtraction);
-
-    // 模式切换
-    elements.modeHead.addEventListener('click', () => switchMode('head'));
-    elements.modeTail.addEventListener('click', () => switchMode('tail'));
-
-    // 生成模板
     elements.btnGenerate.addEventListener('click', generateTemplate);
-
-    // 清空选择
     elements.btnClear.addEventListener('click', clearSelection);
-
-    // 复制代码
     elements.btnCopy.addEventListener('click', copyTemplate);
 
     // 监听来自content script的消息
     chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (message.action === 'updateSelection') {
-            currentState.headElements = message.headElements || [];
-            currentState.tailElements = message.tailElements || [];
+            currentState.selectedCount = message.selectedCount || 0;
             updateSelectionInfo();
         }
     });
@@ -121,14 +101,9 @@ async function startExtraction() {
     try {
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
-        // 先尝试发送消息
         try {
-            await chrome.tabs.sendMessage(tab.id, {
-                action: 'startExtraction',
-                mode: currentState.currentMode
-            });
+            await chrome.tabs.sendMessage(tab.id, { action: 'startExtraction' });
         } catch (e) {
-            // 如果发送失败，说明 content script 未注入，尝试手动注入
             console.log('Content script 未注入，正在注入...');
 
             await chrome.scripting.executeScript({
@@ -141,19 +116,14 @@ async function startExtraction() {
                 files: ['content.css']
             });
 
-            // 等待一小段时间让脚本初始化
             await new Promise(resolve => setTimeout(resolve, 100));
 
-            // 重新发送消息
-            await chrome.tabs.sendMessage(tab.id, {
-                action: 'startExtraction',
-                mode: currentState.currentMode
-            });
+            await chrome.tabs.sendMessage(tab.id, { action: 'startExtraction' });
         }
 
         currentState.isActive = true;
         updateUI();
-        showStatus('提取模式已启动，点击文章内容进行选择', 'success');
+        showStatus('提取模式已启动，请在页面上勾选段落', 'success');
     } catch (error) {
         console.error('启动提取失败:', error);
         showStatus('启动失败，请刷新页面后重试', 'error');
@@ -175,20 +145,6 @@ async function stopExtraction() {
     }
 }
 
-// 切换选择模式
-async function switchMode(mode) {
-    currentState.currentMode = mode;
-
-    try {
-        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-        await chrome.tabs.sendMessage(tab.id, { action: 'switchMode', mode });
-    } catch (error) {
-        console.error('切换模式失败:', error);
-    }
-
-    updateModeButtons();
-}
-
 // 生成模板
 async function generateTemplate() {
     try {
@@ -196,12 +152,31 @@ async function generateTemplate() {
 
         const response = await chrome.tabs.sendMessage(tab.id, { action: 'generateTemplate' });
 
-        if (response && response.template) {
+        if (response.error) {
+            showStatus(response.error, 'error');
+            return;
+        }
+
+        if (response.template) {
             elements.templateCode.textContent = response.template;
             elements.templatePreview.classList.remove('hidden');
-            showStatus('模板生成成功！', 'success');
-        } else {
-            showStatus('请先选择开头和结尾元素', 'error');
+
+            // 显示统计信息
+            let statsText = '';
+            if (response.headCount > 0) {
+                statsText += `开头: ${response.headCount}个段落`;
+            }
+            if (response.tailCount > 0) {
+                if (statsText) statsText += ' | ';
+                statsText += `结尾: ${response.tailCount}个段落`;
+            }
+            elements.previewStats.textContent = statsText;
+
+            if (response.warning) {
+                showStatus(response.warning, 'info');
+            } else {
+                showStatus('模板生成成功！', 'success');
+            }
         }
     } catch (error) {
         console.error('生成模板失败:', error);
@@ -216,8 +191,7 @@ async function clearSelection() {
 
         await chrome.tabs.sendMessage(tab.id, { action: 'clearSelection' });
 
-        currentState.headElements = [];
-        currentState.tailElements = [];
+        currentState.selectedCount = 0;
         elements.templatePreview.classList.add('hidden');
         updateSelectionInfo();
         showStatus('已清空所有选择', 'info');
@@ -239,7 +213,6 @@ async function copyTemplate() {
         await navigator.clipboard.writeText(template);
         showStatus('模板已复制到剪贴板！', 'success');
 
-        // 临时改变按钮文字
         const originalText = elements.btnCopy.innerHTML;
         elements.btnCopy.innerHTML = '✓ 已复制';
         setTimeout(() => {
@@ -257,35 +230,20 @@ function updateUI() {
         elements.btnStart.classList.add('hidden');
         elements.btnStop.classList.remove('hidden');
         elements.selectionInfo.classList.remove('hidden');
-        elements.modeSelector.classList.remove('hidden');
         elements.generateSection.classList.remove('hidden');
     } else {
         elements.btnStart.classList.remove('hidden');
         elements.btnStop.classList.add('hidden');
         elements.selectionInfo.classList.add('hidden');
-        elements.modeSelector.classList.add('hidden');
         elements.generateSection.classList.add('hidden');
     }
 
-    updateModeButtons();
     updateSelectionInfo();
-}
-
-// 更新模式按钮状态
-function updateModeButtons() {
-    if (currentState.currentMode === 'head') {
-        elements.modeHead.classList.add('active');
-        elements.modeTail.classList.remove('active');
-    } else {
-        elements.modeHead.classList.remove('active');
-        elements.modeTail.classList.add('active');
-    }
 }
 
 // 更新选择信息
 function updateSelectionInfo() {
-    elements.headCount.textContent = currentState.headElements.length;
-    elements.tailCount.textContent = currentState.tailElements.length;
+    elements.selectedCount.textContent = currentState.selectedCount;
 }
 
 // 显示状态消息
@@ -301,10 +259,11 @@ function showStatus(text, type = 'info') {
     elements.statusMessage.querySelector('.status-text').textContent = text;
     elements.statusMessage.classList.remove('hidden');
 
-    // 3秒后自动隐藏
+    // 根据消息长度调整显示时间
+    const displayTime = text.length > 50 ? 6000 : 3000;
     setTimeout(() => {
         elements.statusMessage.classList.add('hidden');
-    }, 3000);
+    }, displayTime);
 }
 
 // 显示非微信页面提示

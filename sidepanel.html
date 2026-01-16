@@ -63,28 +63,12 @@
       <!-- 选择状态 -->
       <div id="selection-info" class="selection-info hidden">
         <div class="info-row">
-          <span class="label">已选开头：</span>
-          <span id="head-count" class="count">0</span> 个元素
+          <span class="label">已勾选段落：</span>
+          <span id="selected-count" class="count">0</span> 个
         </div>
-        <div class="info-row">
-          <span class="label">已选结尾：</span>
-          <span id="tail-count" class="count">0</span> 个元素
-        </div>
-      </div>
-
-      <!-- 提取模式选择 -->
-      <div id="mode-selector" class="mode-selector hidden">
-        <label class="mode-label">选择模式：</label>
-        <div class="mode-buttons">
-          <button id="mode-head" class="mode-btn active" data-mode="head">
-            <span class="mode-icon">📌</span>
-            开头区
-          </button>
-          <button id="mode-tail" class="mode-btn" data-mode="tail">
-            <span class="mode-icon">🏁</span>
-            结尾区
-          </button>
-        </div>
+        <p class="hint" style="margin-top: 8px; font-size: 12px; color: #858e99;">
+          提示：从第1个开始勾选=开头模板，勾选到最后1个=结尾模板
+        </p>
       </div>
 
       <!-- 生成模板按钮 -->
@@ -126,6 +110,7 @@
             复制代码
           </button>
         </div>
+        <div class="preview-stats" id="preview-stats"></div>
         <div class="preview-content">
           <pre id="template-code"></pre>
         </div>
@@ -133,7 +118,7 @@
     </main>
 
     <footer class="footer">
-      <p>💡 提示：选择文章开头和结尾的元素后生成模板</p>
+      <p>💡 勾选文章的开头段落和/或结尾段落，然后生成模板</p>
     </footer>
   </div>
 
