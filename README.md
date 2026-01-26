@@ -100,10 +100,10 @@ https://mp.weixin.qq.com/s/xxxxx
 ## 技术说明
 
 - **Manifest Version**: 3 (最新Chrome扩展标准)
-- **权限要求**: 
+- **权限要求**:
   - `activeTab` - 访问当前活动标签页
-  - `scripting` - 注入脚本
-  - `storage` - 存储数据
+  - `scripting` - 注入脚本和样式
+  - `sidePanel` - 显示侧边栏界面
 - **支持域名**: `mp.weixin.qq.com`
 
 ## 文件结构
